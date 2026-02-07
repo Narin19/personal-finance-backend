@@ -1,0 +1,33 @@
+{
+   "scripts": {
+      "start": "node src/server.js",
+      "dev": "nodemon src/server.js"
+   },
+   "dependencies": {
+      "bcrypt": "^6.0.0",
+      "cors": "^2.8.6",
+      "dotenv": "^17.2.4",
+      "express": "^5.2.1",
+      "jsonwebtoken": "^9.0.3",
+      "mysql2": "^3.16.3"
+   },
+   "name": "personal-finance-backend",
+   "version": "1.0.0",
+   "description": "To make it easy for you to get started with GitLab, here's a list of recommended next steps.",
+   "main": "index.js",
+   "repository": {
+      "type": "git",
+      "url": "git+https://gitlab.com/narinmandrawlia/personal-finance-backend.git"
+   },
+   "keywords": [],
+   "author": "",
+   "license": "ISC",
+   "type": "module",
+   "bugs": {
+      "url": "https://gitlab.com/narinmandrawlia/personal-finance-backend/issues"
+   },
+   "homepage": "https://gitlab.com/narinmandrawlia/personal-finance-backend#readme",
+   "devDependencies": {
+      "nodemon": "^3.1.11"
+   }
+}
