@@ -38,7 +38,7 @@ export const login = async (req, res) => {
     );
 
     if (!users.length) {
-      return res.status(401).json({ message: "Invalid credentials" });
+      return res.status(401).json({ message: "Customer does not exist" });
     }
 
     const user = users[0];
