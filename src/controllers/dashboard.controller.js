@@ -104,28 +104,58 @@ exports.getDashboard = async (req, res) => {
     });
 
     /* ==============================
+   6️⃣ BUDGET SUMMARY (NEW)
+============================== */
+
+// Total planned budget for this month
+const totalBudgetPlanned = budgetHealth.reduce(
+  (sum, item) => sum + item.limit,
+  0
+);
+
+// Budget vs Income status
+const budgetStatus =
+  totalBudgetPlanned > monthlyIncome ? "deficit" : "healthy";
+
+// How much extra planned over income
+const deficitAmount =
+  totalBudgetPlanned > monthlyIncome
+    ? totalBudgetPlanned - monthlyIncome
+    : 0;
+
+
+    /* ==============================
        FINAL RESPONSE
     ============================== */
 
     res.status(200).json({
-      success: true,
-      message: "Dashboard data retrieved successfully",
-      data: {
-        summary: {
-          totalBalance,
-          monthlyIncome,
-          monthlyExpense
-        },
-        savingsGoal: {
-          targetAmount,
-          savedAmount,
-          remaining,
-          progress
-        },
-        spendingTrend,
-        budgetHealth
-      }
-    });
+  success: true,
+  message: "Dashboard data retrieved successfully",
+  data: {
+    summary: {
+      totalBalance,
+      monthlyIncome,
+      monthlyExpense
+    },
+    savingsGoal: {
+      targetAmount,
+      savedAmount,
+      remaining,
+      progress
+    },
+    spendingTrend,
+    budgetHealth,
+
+    // 🔥 NEW SECTION
+    budgetSummary: {
+      totalBudgetPlanned,
+      monthlyIncome,
+      status: budgetStatus,
+      deficitAmount
+    }
+  }
+});
+
 
   } catch (error) {
     console.error("Dashboard Error:", error);
