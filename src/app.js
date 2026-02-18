@@ -1,25 +1,34 @@
-import express from "express";
-import dotenv from "dotenv";
-import cors from "cors";
-import authRoutes from "./routes/auth.routes.js";
-import { db } from "./config/db.js";
+require('dotenv').config();
+const db = require("./config/db.js");
+const express = require("express");
+const cors = require("cors");
+const authRoutes = require("./routes/auth.routes.js");
+const transactionRoutes = require("./routes/transaction.routes.js");
+const dashboardRoutes = require("./routes/dashboard.routes");
 
-dotenv.config();
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// Routes
-app.use("/api/v1/auth", authRoutes);
 
 // Test route
 app.get("/", (req, res) => {
   res.send("API is running 🚀");
 });
+// Routes
+app.use("/api/v1/auth", authRoutes);
 
-export default app;
+
+//transactionRoutes 
+
+app.use("/api/v1/transactions", transactionRoutes);
+
+//dashboardRoutes
+app.use("/api/v1/dashboard", dashboardRoutes);
+
+module.exports = app;
 // DB test
 // db.getConnection()
 //   .then(() => console.log("DB connected ✅"))

@@ -1,8 +1,8 @@
-import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
-import { db } from "../config/db.js";
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const db = require("../config/db.js");
 
-export const register = async (req, res) => {
+const register = async (req, res) => {
   const { full_name, email, password } = req.body;
 
   try {
@@ -28,7 +28,7 @@ export const register = async (req, res) => {
   }
 };
 
-export const login = async (req, res) => {
+const login = async (req, res) => {
   const { email, password } = req.body;
 
   try {
@@ -66,4 +66,9 @@ export const login = async (req, res) => {
   } catch (err) {
     res.status(500).json({ message: "Login failed", error: err });
   }
+};
+
+module.exports = {
+  register,
+  login
 };
